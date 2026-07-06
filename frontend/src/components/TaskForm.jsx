@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createTask } from "../services/taskService";
-import "../styles/TaskForm.css";
+import "../styles/Taskform.css";
 
 function TaskForm({ fetchTasks }) {
     const [title, setTitle] = useState("");
