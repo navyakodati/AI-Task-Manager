@@ -1,0 +1,425 @@
+/* Page Background & Reset */
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: url("/gradient_img.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+}
+
+/* Master Full-Width Wrapper */
+.dashboard-page-wrapper {
+    width: 100vw;
+    max-width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 40px; /* Clean, uniform breathing room on monitor edges */
+}
+
+/* Heading Styling */
+.dashboard-title {
+    font-size: 2.5rem;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 40px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+/* MASTER TWO-COLUMN GRID 
+   Forces form to occupy the left half (from far left to middle) 
+   and tasks to occupy the right half (from middle to far right)
+*/
+.dashboard-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Split exactly down the middle to utilize full screen width */
+    gap: 40px; /* Clean separation between the two halves */
+    align-items: start;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Left Column Panel: Fills entire left-to-middle area */
+.form-column-panel {
+    position: sticky;
+    top: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Right Side Task Stream (Kept exactly as you liked it) */
+.tasks-column-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Task Card Wrapper Layout */
+.task-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    border-color: #cbd5e1;
+}
+
+/* Left Content Column inside Card */
+.task-content-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+    text-align: left;
+}
+
+/* Checkbox + Title Row */
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Custom Checkbox Design */
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #2563eb;
+    border-radius: 6px;
+}
+
+/* Task Title */
+.task-title {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+/* Description Alignment */
+.task-description {
+    color: #64748b;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding-left: 34px; 
+}
+
+/* Right Actions Column */
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Status Badges */
+.completed-badge {
+    background-color: #dcfce7;
+    color: #15803d;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Delete Button Configuration */
+.delete-btn {
+    background-color: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #be123c;
+    color: white;
+    border-color: #be123c;
+}
+
+/* Finished State Overrides */
+.task-card.is-completed {
+    background-color: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+.task-title.completed {
+    text-decoration: none;
+    color: #94a3b8;
+}
+
+.task-description.completed {
+    color: #94a3b8;
+}
+
+/* Responsive collapse for tablets/mobile screens */
+@media (max-width: 900px) {
+    .dashboard-grid-layout {
+        grid-template-columns: 1fr;
+    }
+    .form-column-panel {
+        position: relative;
+        top: 0;
+    }
+}
+.ai-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(6px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+.ai-modal {
+    width: 92%;
+    height: 88vh;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    position: relative;
+}
+
+/* =========================
+   AI CARD BELOW TASK FORM
+========================= */
+
+.ai-launch-card {
+    margin-top: 24px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 24px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.ai-launch-card h3 {
+    margin-bottom: 12px;
+    color: #1e293b;
+}
+
+.ai-launch-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.use-ai-btn {
+    margin-top: 16px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #4f46e5,
+        #7c3aed
+    );
+
+    transition: 0.25s;
+}
+
+.use-ai-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   FULL SCREEN AI OVERLAY
+========================= */
+
+.ai-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(15,23,42,0.7);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.ai-modal {
+    width: 92%;
+    height: 88vh;
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 40px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.close-btn {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    background: #f1f5f9;
+    font-size: 1.2rem;
+}
+
+.ai-title {
+    text-align: center;
+    margin-bottom: 30px;
+
+    font-size: 2rem;
+    color: #0f172a;
+}
+
+.ai-layout {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: 320px 1fr;
+
+    gap: 30px;
+}
+
+.ai-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ai-features button {
+    border: none;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    text-align: left;
+
+    transition: 0.25s;
+}
+
+.ai-features button:hover {
+    background: #eef2ff;
+    border-color: #6366f1;
+}
+
+.ai-response {
+    background: #f8fafc;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    border: 1px solid #e2e8f0;
+}
+
+.ai-response h3 {
+    margin-bottom: 16px;
+    color: #0f172a;
+}
+
+.ai-response p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Clean Styling for the dynamic Breakdown Button inside Task Cards */
+.ai-breakdown-btn {
+    background-color: #f5f3ff;
+    color: #6d28d9;
+    border: 1px solid #ddd6fe;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.ai-breakdown-btn:hover {
+    background-color: #6d28d9;
+    color: white;
+    border-color: #6d28d9;
+}
+
+/* FIX: Enable deep text tracking container scrolling for massive AI answers */
+.ai-response {
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    
+    /* Crucial layout additions */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+/* Force the output paragraph container block to handle vertical scrolls */
+.ai-response p {
+    color: #64748b;
+    line-height: 1.7;
+    overflow-y: auto; 
+    flex-grow: 1;
+    padding-right: 10px;
+}

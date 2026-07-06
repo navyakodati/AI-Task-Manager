@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Task Form - Full Width Left-to-Middle Control Panel
+   ========================================================================== */
+
+/* Form Wrapper Card */
+.task-form-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 60px; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px; 
+    text-align: left;
+    width: 100%; /* Stretches to fill the entire left half grid allocation */
+    box-sizing: border-box;
+    height: 350px;
+}
+
+/* Form Input Text Fields */
+.form-input {
+    width: 100%;
+    padding: 20px 40px; /* Taller, sleek professional inputs */
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    color: #1e293b;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Bottom Actions Control Row */
+.form-actions-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Priority Select Box Wrapper styling */
+.select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Dropdown Field Selector component */
+.form-select {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-select:focus {
+    border-color: #2563eb;
+}
+
+/* Form Action Submit Button Layout configuration */
+.submit-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 32px; /* Amplified width padding to prevent vertical text wrapping */
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap; /* CRITICAL: Absolutely forces "Add Task" to stay on one single line */
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.15);
+    transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 6px 12px rgba(29, 78, 216, 0.25);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
